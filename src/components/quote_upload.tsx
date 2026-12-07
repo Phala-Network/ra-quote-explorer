@@ -42,7 +42,7 @@ async function uploadUint8Array(data: Uint8Array) {
   const formData = new FormData();
   formData.append("file", file);
 
-  return await ofetch("/api/upload", {
+  return await ofetch<{ checksum?: string }>("/api/upload", {
     method: "POST",
     body: formData,
   });
@@ -52,7 +52,7 @@ async function uploadFile(file: File) {
   const formData = new FormData();
   formData.append("file", file);
 
-  return await ofetch("/api/upload", {
+  return await ofetch<{ checksum?: string }>("/api/upload", {
     method: "POST",
     body: formData,
   });
@@ -69,8 +69,8 @@ export function QuoteUpload() {
   const handleFileUpload = async (file: File) => {
     setIsLoading(true);
     try {
-      const { success, checksum } = await uploadFile(file);
-      if (success) {
+      const { checksum } = await uploadFile(file);
+      if (checksum) {
         router.push(`/reports/${checksum}`);
       } else {
         setHasError(true);
@@ -156,8 +156,8 @@ export function QuoteUpload() {
             setIsLoading(true);
             try {
               const data = hexToUint8Array(hex);
-              const { success, checksum } = await uploadUint8Array(data);
-              if (success) {
+              const { checksum } = await uploadUint8Array(data);
+              if (checksum) {
                 router.push(`/reports/${checksum}`);
               } else {
                 setHasError(true);

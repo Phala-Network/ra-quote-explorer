@@ -35,17 +35,20 @@ POST /api/upload
 | X-RateLimit-Remaining | Number of requests remaining in the current window |
 | X-RateLimit-Reset | Time in seconds until the rate limit resets |
 
-#### Success Response (200)
+#### Processed Upload (200)
 
 <pre>
 {
   "success": true,
+  "verified": true,
   "checksum": "0x...",
   "url": "https://proof.t16z.com/reports/0x..."
 }
 </pre>
 
-`url` is the URL to the report page.
+When the verifier returns a `checksum`, `url` links to the stored report. The API forwards the verifier's `success` flag unchanged, so a response can include a report URL even when `success` is `false`.
+
+Use `checksum` to check whether a report link is available, and `verified` for the submitted quote's verification verdict.
 
 #### Error Responses
 
@@ -347,7 +350,7 @@ Convert hex data to file and verify it, then redirect to the report page.
 ### Endpoint
 
 ```
-GET /raw/[checksum]?hex={hexString}
+GET /r?hex={hexString}
 ```
 
 ### Parameters
@@ -358,22 +361,22 @@ GET /raw/[checksum]?hex={hexString}
 
 ### Response
 
-#### Success Response (301)
-Redirects to `/reports/{checksum}` if verification is successful
+#### Redirect (301)
+Redirects to `/reports/{checksum}` whenever the verifier returns a checksum, regardless of the verification verdict. The report page shows the verdict for the stored report.
 
 #### Error Response (400)
-Returns "Bad Request" if hex string is invalid or verification fails
+Returns "Bad Request" if the hex input cannot be processed or the verifier returns no checksum.
 
 ### Example
 
 Using curl:
 <pre>
-curl -i "http://proof.t16z.com/raw?hex=0x1234abcd"
+curl -i "https://proof.t16z.com/r?hex=0x1234abcd"
 </pre>
 
 Using fetch:
 <pre>
-const response = await fetch(`/raw?hex=${hexString}`);
+const response = await fetch(`/r?hex=${encodeURIComponent(hexString)}`);
 if (response.redirected) {
   window.location.href = response.url;
 }
