@@ -188,7 +188,9 @@ export async function POST(req: Request) {
         body: apiFormData,
       },
     );
-    response.url = `https://proof.t16z.com/reports/${response.checksum}`;
+    if (response.checksum) {
+      response.url = `https://proof.t16z.com/reports/${response.checksum}`;
+    }
 
     return new Response(JSON.stringify(response), {
       status: 200,

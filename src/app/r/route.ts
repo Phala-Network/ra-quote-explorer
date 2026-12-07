@@ -44,7 +44,7 @@ export async function GET(req: Request) {
         body: formData,
       },
     );
-    if (response.success && response.checksum) {
+    if (response.checksum) {
       return new Response("", {
         status: 301,
         headers: { location: `/reports/${response.checksum}` },
