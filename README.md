@@ -2,17 +2,21 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
-First, run the development server:
+Install dependencies from a lockfile and start the development server:
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
+
+Or use Bun (verified with 1.4.5):
+
+```bash
+bun install --frozen-lockfile
+bun run dev
+```
+
+When updating dependencies, keep `package-lock.json` and `bun.lock` in sync.
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
